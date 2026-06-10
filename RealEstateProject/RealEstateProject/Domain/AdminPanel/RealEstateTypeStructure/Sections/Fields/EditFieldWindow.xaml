@@ -1,0 +1,105 @@
+﻿<Window x:Class="RealEstateProject.Windows.EditFieldWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RealEstateProject.Windows"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Поле" 
+        WindowStartupLocation="CenterScreen" MinHeight="720" MinWidth="1280"
+        Height="720" Width="1280"
+        WindowState="Maximized"
+        Language="ru-RU" 
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        Background="{DynamicResource Background}">
+    <Grid>
+        <ScrollViewer Margin="20" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel HorizontalAlignment="Center" Margin="20" Width="400">
+                    <TextBlock Style="{DynamicResource Title}" Text="Поле" Margin="0 0 0 40"/>
+
+                    <TextBlock Text="Наименование:" Margin="0 0 0 5"/>
+                    <TextBox x:Name="TitleTextBox" Text="{Binding Title}" MaxLength="100"/>
+
+                    <CheckBox x:Name="IsRequiredCheckBox" IsChecked="{Binding IsRequired}" Margin="0 15 0 5"
+                              Content="Обязательный для заполнения"/>
+
+                    <CheckBox x:Name="IsArchivedCheckBox" IsChecked="{Binding IsArchived}" Margin="0 15 0 5"
+                              Content="Архивный"/>
+
+                    <TextBlock Text="Тип поля:" Margin="0 15 0 5"/>
+                    <ComboBox x:Name="FieldTypeComboBox" SelectedItem="{Binding FieldType}" DisplayMemberPath="Title"
+                              SelectionChanged="FieldTypeComboBox_SelectionChanged"/>
+
+                    <TextBlock Text="Тип сделки:" Margin="0 15 0 5"/>
+                    <ComboBox x:Name="DealTypeComboBox" DisplayMemberPath="Title"/>
+
+                    <TextBlock Text="Относится к разделу:" Margin="0 15 0 5"/>
+                    <ComboBox x:Name="SectionComboBox" SelectedItem="{Binding Section}" DisplayMemberPath="Title"/>
+
+                    <Button x:Name="SaveButton" Content="Сохранить" Margin="0 40 0 0"
+                            Click="SaveButton_Click"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1" x:Name="OptionsPanel" Visibility="Collapsed" HorizontalAlignment="Center" 
+                      Margin="20" Width="900">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Варианты выбора поля:" VerticalAlignment="Center"/>
+
+                    <WrapPanel Grid.Row="1" x:Name="EditPanel" Orientation="Horizontal" Margin="0 10">
+                        <Button x:Name="AddFieldOptionButton" Content="Добавить" Margin="0 0 20 15"
+                                Click="AddFieldOptionButton_Click"/>
+                        <Button x:Name="EditFieldOptionButton" Content="Изменить" Margin="0 0 20 15" IsEnabled="False"
+                                Click="EditFieldOptionButton_Click"/>
+                        <Button x:Name="DeleteFieldOptionButton" Style="{DynamicResource WarningButton}" Content="Удалить" Margin="0 0 80 15" IsEnabled="False"                    
+                                Click="DeleteFieldOptionButton_Click"/>
+                        <StackPanel Orientation="Horizontal" Margin="0 0 20 15">
+                            <Button x:Name="MoveUpButton" Content="▲" Margin="0 0 15 0" Width="60" IsEnabled="False" 
+                                    Click="MoveUpButton_Click"/>
+                            <Button x:Name="MoveDownButton" Content="▼" Width="60" IsEnabled="False" 
+                                    Click="MoveDownButton_Click"/>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <ListView Grid.Row="2" x:Name="FieldOptionListView"
+                              Style="{DynamicResource BaseListView}"
+                              VerticalAlignment="Top"
+                              MinHeight="180"
+                              MaxHeight="400"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              SelectionChanged="FieldOptionListView_SelectionChanged"
+                              SelectionMode="Single">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{DynamicResource BaseItemBorder}" Margin="15 10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="650"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="{Binding Title, StringFormat=Наименование: {0}}" TextWrapping="Wrap" Margin="0 0 15 0" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding IsArchivedAsString, StringFormat=Архивный: {0}}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+
+    </Grid>
+</Window>

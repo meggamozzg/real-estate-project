@@ -1,0 +1,108 @@
+﻿<Window x:Class="RealEstateProject.Domain.Common.EditRealEstateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RealEstateProject.Domain.Common"
+        mc:Ignorable="d"
+        Title="Объявление о недвижимости" Height="720" Width="1280"
+        MinHeight="720" MinWidth="1280" WindowState="Maximized"
+        Loaded="Window_Loaded"
+        Unloaded="Window_Unloaded"
+        Closing="Window_Closing"
+        Language="ru-RU"
+        Background="{DynamicResource Background}">
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel HorizontalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Style="{DynamicResource Title}" Text="Объявление о недвижимости" Margin="0 40 0 20" VerticalAlignment="Center"/>
+
+                    <StackPanel Width="820" Margin="0 20 0 40">
+                        <ListView x:Name="ImageListView" HorizontalAlignment="Stretch" 
+                          Style="{DynamicResource BaseListView}" MinHeight="180" MaxHeight="540"
+                          SelectionChanged="ImageListView_SelectionChanged">
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3"/>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{DynamicResource BaseItemBorder}" Padding="15">
+                                        <Image Source="{Binding PhotoPath}" Width="160" Height="90" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <WrapPanel Orientation="Horizontal" Margin="0 10">
+                            <Button x:Name="AddImageButton" Content="Добавить фото" Margin="0 0 20 15"
+                                    Click="AddImageButton_Click"/>
+                            <Button x:Name="DeleteImageButton" Style="{DynamicResource WarningButton}" Content="Удалить фото" Margin="0 0 80 15" IsEnabled="False"
+                                    Click="DeleteImageButton_Click"/>
+                            <StackPanel Orientation="Horizontal" Margin="0 0 20 15">
+                                <Button x:Name="MoveLeftButton" Content="⯇" Margin="0 0 15 0" Width="60" IsEnabled="False" 
+                                        Click="MoveLeftButton_Click"/>
+                                <Button x:Name="MoveRightButton" Content="⯈" Width="60" IsEnabled="False" 
+                                        Click="MoveRightButton_Click"/>
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ModerationCommentPanel" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Ответ модерации:" VerticalAlignment="Top" Margin="0 30 15 0" Width="280"/>
+                        <TextBox x:Name="ModerationCommentTextBox" Text="{Binding ModerationComment}" 
+                                 MaxLength="500" AcceptsReturn="True" Margin="0 20 0 0" Height="140" Width="540" 
+                                 VerticalContentAlignment="Top" TextWrapping="Wrap" IsReadOnly="True"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Grid.Row="1" Text="Тип недвижимости:" VerticalAlignment="Center" Margin="0 20 15 0" Width="280"/>
+                        <ComboBox x:Name="RealEstateTypeComboBox" SelectedItem="{Binding RealEstateType}" DisplayMemberPath="Title" 
+                                  Margin="0 20 0 0" Width="240" HorizontalAlignment="Left"
+                                  SelectionChanged="RealEstateTypeComboBox_SelectionChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Адрес:" VerticalAlignment="Center" Margin="0 20 15 0" Width="280"/>
+                        <TextBox x:Name="AddressNameTextBox" Text="{Binding AddressName}" Width="540"
+                                 MaxLength="200" Margin="0 20 0 0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Описание:" VerticalAlignment="Top" Margin="0 30 15 0" Width="280"/>
+                        <TextBox x:Name="DescriptionTextBox" Text="{Binding Description}" 
+                                 MaxLength="500" AcceptsReturn="True" Margin="0 20 0 0" Height="140" Width="540" 
+                                 VerticalContentAlignment="Top" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Стоимость:" VerticalAlignment="Center" Margin="0 20 15 0" Width="280"/>
+                        <TextBox x:Name="PriceTextBox" Text="{Binding Price, StringFormat=N2}" 
+                                 Margin="0 20 0 0" Width="240" HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Тип сделки:" VerticalAlignment="Center" Margin="0 20 15 0" Width="280"/>
+                        <ComboBox x:Name="DealTypeComboBox" SelectedItem="{Binding DealType}" DisplayMemberPath="Title" 
+                                  Margin="0 20 0 0" Width="240" HorizontalAlignment="Left"
+                                  SelectionChanged="DealTypeComboBox_SelectionChanged"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" FontSize="24" Text="Характеристики" Margin="0 60 0 20"/>
+                    <StackPanel Name="MainPanel"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 40">
+                    <Button x:Name="SaveAsDraftButton" Content="Сохранить как черновик" Width="280" Margin="0 0 20 0"
+                            Style="{DynamicResource SecondButton}"
+                            Click="SaveAsDraftButton_Click"/>
+                    <Button x:Name="SaveButton" Content="Сохранить" Click="SaveButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

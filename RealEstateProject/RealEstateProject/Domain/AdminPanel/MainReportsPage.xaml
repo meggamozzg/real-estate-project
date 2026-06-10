@@ -1,0 +1,48 @@
+﻿<Page x:Class="RealEstateProject.Pages.AdminPanel.MainReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RealEstateProject.Pages.AdminPanel"
+      xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Отчёты"
+      Language="ru-RU"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{DynamicResource Title}" Text="Отчёты" Margin="0 20" VerticalAlignment="Center"/>
+
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0 10">
+            <StackPanel Orientation="Horizontal" Margin="0 0 40 15">
+                <TextBlock Text="Отчёт: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ComboBox x:Name="ReportComboBox" Width="340" VerticalAlignment="Center" SelectedIndex="0"
+                          SelectionChanged="ReportComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel x:Name="StartDatePanel" Orientation="Horizontal" Margin="0 0 20 15">
+                <TextBlock Text="От: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <xctk:MaskedTextBox x:Name="StartDateTextBox" VerticalAlignment="Center" Width="200" Mask="00-00-0000"/>
+            </StackPanel>
+
+            <StackPanel x:Name="EndDatePanel" Orientation="Horizontal" Margin="0 0 40 15">
+                <TextBlock Text="До: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <xctk:MaskedTextBox x:Name="EndDateTextBox" VerticalAlignment="Center" Width="200" Mask="00-00-0000"/>
+            </StackPanel>
+
+            <Button x:Name="ShowReportButton" Content="Вывести отчёт" Margin="0 0 40 15"
+                    Click="ShowReportButton_Click"/>
+            <Button x:Name="DownloadAsExcelButton" Style="{DynamicResource SecondButton}" Content="Скачать в формате Excel" Margin="0 0 0 15" Width="280"
+                    Click="DownloadAsExcelButton_Click"/>
+        </WrapPanel>
+
+        <DataGrid Grid.Row="2" x:Name="MainDataGrid" IsReadOnly="True" FontFamily="{DynamicResource FiraCode}" FontSize="18"/>
+    </Grid>
+</Page>

@@ -1,0 +1,15 @@
+Админ
+oleg
+oleg12345
+
+Менеджер
+danil
+danil123
+
+Консультант
+sanya
+sanya123
+
+Пользователь
+boris
+boris123

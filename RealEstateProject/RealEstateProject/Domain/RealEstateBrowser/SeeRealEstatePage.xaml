@@ -1,0 +1,106 @@
+﻿<Page x:Class="RealEstateProject.Domain.RealEstateBrowser.SeeRealEstatePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RealEstateProject.Domain.RealEstateBrowser"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Объявление о недвижимости"
+      Language="ru-RU"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel HorizontalAlignment="Center" Width="800">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="BackButton" Style="{DynamicResource BackButton}" HorizontalAlignment="Left"
+                            Click="BackButton_Click"/>
+                    <TextBlock Grid.Column="1" Style="{DynamicResource Title}" Text="Объявление о недвижимости" Margin="0 40 0 20" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="60"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="360"/>
+                        <RowDefinition Height="110"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Column="0" Grid.RowSpan="2" Style="{DynamicResource NavigationButton}" x:Name="PreviousImageButton" Content="❮"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                            Click="PreviousImageButton_Click"/>
+                    <Button Grid.Column="2" Grid.RowSpan="2" Style="{DynamicResource NavigationButton}" x:Name="NextImageButton" Content="❯"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                            Click="NextImageButton_Click"/>
+
+                    <Image Grid.Column="1" Grid.Row="0" x:Name="CurrentImage" RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                    <ListView Grid.Column="1" Grid.Row="1" x:Name="ImageListView"
+                              Style="{DynamicResource BaseListView}"
+                              Background="Transparent"
+                              BorderBrush="Transparent"
+                              SelectionChanged="ImageListView_SelectionChanged">
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{DynamicResource BaseItemBorder}" CornerRadius="3" Padding="5" Margin="5">
+                                    <Image Source="{Binding PhotoPath}" Width="96" Height="54" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+
+                <Grid Margin="0 20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Margin="0 0 100 0">
+                        <TextBlock FontWeight="SemiBold" FontSize="24" Text="{Binding Price, StringFormat=Стоимость: {0:N2}}"/>
+                        <TextBlock FontSize="18" Text="{Binding TotalPrice, StringFormat=Итоговая стоимость: {0:N2}}" Margin="0 3 0 0"/>
+                        <TextBlock Text="{Binding AddressName, StringFormat=Адрес: {0}}" Margin="0 3 0 0"/>
+                        <TextBlock FontSize="18" Text="{Binding PublishedAtAsString, StringFormat=Опубликовано: {0}}" Margin="0 3 0 0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock FontWeight="SemiBold" FontSize="24" Text="{Binding Area, StringFormat=Площадь: {0:N2} м²}"/>
+                        <TextBlock FontSize="18" Text="{Binding PricePerArea, StringFormat=Цена за м²: {0:N2}}" Margin="0 3 0 0"/>
+                        <TextBlock FontSize="18" Text="{Binding DealType.Title, StringFormat=Тип сделки: {0}}" Margin="0 3 0 0"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel x:Name="MainPanel"/>
+
+                <StackPanel Margin="0 40">
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 20">
+                        <CheckBox x:Name="HasPlannedViewingCheckBox" Content="С просмотром этой недвижимости: " Width="240" Margin="0 0 15 0" VerticalAlignment="Center"
+                                  Checked="HasPlannedViewingCheckBox_Checked"
+                                  Unchecked="HasPlannedViewingCheckBox_Unchecked"/>
+                        <ComboBox x:Name="DayComboBox" DisplayMemberPath="ValueAsString" Width="200" SelectedIndex="0" Margin="0 0 15 0" VerticalAlignment="Center"
+                                  SelectionChanged="DayComboBox_SelectionChanged"/>
+                        <ComboBox x:Name="TimeWindowComboBox" DisplayMemberPath="ValueAsString" Width="200" SelectedIndex="0" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button x:Name="MakeConsultationRequestButton" Content="Записаться на консультацию" Width="300" HorizontalAlignment="Left"
+                            Click="MakeConsultationRequestButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

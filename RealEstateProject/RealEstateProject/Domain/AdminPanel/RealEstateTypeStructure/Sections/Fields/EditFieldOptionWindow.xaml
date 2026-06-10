@@ -1,0 +1,26 @@
+﻿<Window x:Class="RealEstateProject.Windows.EditFieldOptionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RealEstateProject.Windows"
+        mc:Ignorable="d"
+        Title="Вариант выбора поля" Height="600" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Language="ru-RU"
+        Background="{DynamicResource Background}">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" Margin="20" Width="240">
+            <TextBlock Style="{DynamicResource Title}" Text="Раздел"/>
+
+            <TextBlock Text="Наименование:" Margin="0 40 0 5"/>
+            <TextBox x:Name="TitleTextBox" Text="{Binding Title}" MaxLength="100"/>
+
+            <CheckBox x:Name="IsArchivedCheckBox" IsChecked="{Binding IsArchived}" Margin="0 15 0 5"
+                      Content="Архивный"/>
+
+            <Button x:Name="SaveButton" Content="Сохранить" Margin="0 40 0 20"
+                    Click="SaveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

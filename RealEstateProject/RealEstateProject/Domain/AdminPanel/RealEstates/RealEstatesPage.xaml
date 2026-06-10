@@ -1,0 +1,98 @@
+﻿<Page x:Class="RealEstateProject.Pages.ProfilePages.RealEstatesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RealEstateProject.Pages.ProfilePages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Недвижимость"
+      Loaded="Page_Loaded"
+      Language="ru-RU">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleTextBlock" Style="{DynamicResource Title}" Text="Список объявлений о недвижимости" Margin="0 20" VerticalAlignment="Center"/>
+
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0 10">
+            <WrapPanel Orientation="Horizontal" Margin="0 0 80 15">
+                <Button x:Name="EditButton" Content="Изменить" Margin="0 0 20 0" IsEnabled="False"
+                        Click="EditButton_Click"/>
+                <Button x:Name="DoActionButton" Content="Действие неактивно" Width="280" Margin="0 0 20 0" IsEnabled="False"
+                        Click="DoActionButton_Click"/>
+                <Button x:Name="DeleteButton" Style="{DynamicResource WarningButton}" Content="Удалить" IsEnabled="False" 
+                        Click="DeleteButton_Click"/>
+            </WrapPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 30 15">
+                <TextBlock Text="Консультант: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ComboBox x:Name="ConsultantComboBox" DisplayMemberPath="UserNameAsString" Width="200" VerticalAlignment="Center" SelectedIndex="0"
+                              SelectionChanged="ConsultantComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 30 15">
+                <TextBlock Text="Тип недвижимости: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ComboBox x:Name="RealEstateTypeComboBox" DisplayMemberPath="Title" Width="240" VerticalAlignment="Center" SelectedIndex="0"
+                          SelectionChanged="RealEstateTypeComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 30 15">
+                <TextBlock Text="Тип сделки: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ComboBox x:Name="DealTypeComboBox" DisplayMemberPath="Title" Width="200" VerticalAlignment="Center" SelectedIndex="0"
+                          SelectionChanged="DealTypeComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 40 15">
+                <TextBlock Text="Статус: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <ComboBox x:Name="RealEstateStatusComboBox" DisplayMemberPath="Title" Width="280" VerticalAlignment="Center" SelectedIndex="0"
+                          SelectionChanged="RealEstateStatusComboBox_SelectionChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 0 0 15">
+                <TextBlock Text="Поиск: " VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <TextBox x:Name="SearchTextBox" VerticalAlignment="Center" Width="200"
+                         TextChanged="SearchTextBox_TextChanged"/>
+            </StackPanel>
+        </WrapPanel>
+
+        <ListView Grid.Row="2" x:Name="MainListView"
+                  Style="{DynamicResource BaseListView}"
+                  SelectionChanged="MainListView_SelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{DynamicResource BaseItemBorder}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Source="{Binding FirstPhotoPath}" Width="280" Height="160" RenderOptions.BitmapScalingMode="HighQuality" Margin="0 0 60 0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock FontWeight="Bold" FontSize="24" Text="{Binding Price, StringFormat=Стоимость: {0:N2}}"/>
+                                <TextBlock Text="{Binding ServiceFee, StringFormat=Стоимость услуг агентства: {0:N2}}" Margin="0 10 0 0"/>
+                                <TextBlock Text="{Binding TotalPrice, StringFormat=Итоговая стоимость: {0:N2}}" Margin="0 3 0 0"/>
+                                <TextBlock Text="{Binding AddressName, StringFormat=Адрес: {0}}" Margin="0 3 0 0"/>
+                                <TextBlock Text="{Binding RealEstateType.Title, StringFormat=Тип недвижимости: {0}}" Margin="0 3 0 0"/>
+                                <TextBlock Text="{Binding DealType.Title, StringFormat=Тип сделки: {0}}" Margin="0 3 0 0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock FontWeight="Bold" FontSize="24" Text="{Binding RealEstateStatus.Title, StringFormat=Статус: {0}}"/>
+                                <TextBlock Text="{Binding CreatedAtAsString, StringFormat=Создано: {0}}" Margin="0 10 0 0"/>
+                                <TextBlock Text="{Binding UpdatedAtAsString, StringFormat=Изменено: {0}}" Margin="0 3 0 0"/>
+                                <TextBlock Text="{Binding PublishedAtAsString, StringFormat=Опубликовано объявление: {0}}" Margin="0 3 0 0"/>
+                                <TextBlock Text="{Binding DealCompletedAtAsString, StringFormat=Завершена сделка: {0}}" Margin="0 3 0 0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

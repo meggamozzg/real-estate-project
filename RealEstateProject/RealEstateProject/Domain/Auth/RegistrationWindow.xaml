@@ -1,0 +1,47 @@
+﻿<Window x:Class="RealEstateProject.RegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RealEstateProject"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Создание аккаунта" Height="840" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Language="ru-RU"
+        Background="{DynamicResource Background}">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" Margin="20">
+            <TextBlock Style="{DynamicResource Title}" Text="Создание аккаунта"/>
+
+            <TextBlock Text="Ваше имя:" Margin="0 40 0 5"/>
+            <TextBox x:Name="UserNameTextBox" MaxLength="100"/>
+
+            <TextBlock Text="Электронная почта:" Margin="0 15 0 5"/>
+            <TextBox x:Name="EmailNameTextBox" MaxLength="100"/>
+
+            <TextBlock Text="Телефон:" Margin="0 15 0 5"/>
+            <xctk:MaskedTextBox x:Name="PhoneTextBox" Mask="+7 (000) 000-00-00"/>
+
+            <TextBlock Text="Логин:" Margin="0 15 0 5"/>
+            <TextBox x:Name="LoginNameTextBox" MaxLength="32"/>
+
+            <TextBlock Text="Пароль:" Margin="0 15 0 5"/>
+            <TextBox x:Name="PasswordTextBox" MaxLength="128" Visibility="Collapsed"/>
+            <PasswordBox x:Name="SecretPasswordBox" MaxLength="128"/>
+            
+            <CheckBox x:Name="ShowPasswordCheckBox" Content="Показать пароль" Margin="0 10 0 60" 
+                      Checked="ShowPasswordCheckBox_Checked"
+                      Unchecked="ShowPasswordCheckBox_Unchecked"/>
+
+            <Button x:Name="CreateAccountButton" Content="Создать"
+                    Click="CreateAccountButton_Click"/>
+
+            <TextBlock Style="{DynamicResource Link}" 
+                       x:Name="LoginLinkTextBlock"
+                       Text="Уже есть аккаунт" Margin="0 40 0 20"
+                       HorizontalAlignment="Center"
+                       MouseLeftButtonUp="LoginLinkTextBlock_MouseLeftButtonUp"/>
+        </StackPanel>
+    </Grid>
+</Window>

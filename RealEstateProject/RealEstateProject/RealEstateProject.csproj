@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>HomeIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Fonts\FiraCode.ttf" />
+    <None Remove="Resources\Fonts\Lora.ttf" />
+    <None Remove="Resources\Fonts\Roboto.ttf" />
+    <None Remove="Resources\Fonts\Rubik.ttf" />
+    <None Remove="HomeIcon.ico" />
+    <None Remove="Resources\Icons\BackArrowIcon.png" />
+    <None Remove="Resources\Icons\HomeIcon.png" />
+    <None Remove="Resources\Icons\ProfileIcon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="HomeIcon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Fonts\FiraCode.ttf" />
+    <Resource Include="Resources\Fonts\Lora.ttf" />
+    <Resource Include="Resources\Fonts\Roboto.ttf" />
+    <Resource Include="Resources\Fonts\Rubik.ttf" />
+    <Resource Include="HomeIcon.ico" />
+    <Resource Include="Resources\Icons\BackArrowIcon.png" />
+    <Resource Include="Resources\Icons\HomeIcon.png" />
+    <Resource Include="Resources\Icons\ProfileIcon.png" />
+  </ItemGroup>
+
+</Project>

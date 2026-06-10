@@ -1,0 +1,85 @@
+﻿<Window x:Class="RealEstateProject.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RealEstateProject"
+        mc:Ignorable="d"
+        Title="Агентство недвижимости" Height="720" Width="1600"
+        MinHeight="720" MinWidth="1600"
+        WindowState="Maximized"
+        Language="ru-RU"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        Background="{DynamicResource Background}">
+    
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Orientation="Horizontal"
+                    x:Name="MainIconPanel" MouseLeftButtonUp="MainIconPanel_MouseLeftButtonUp">
+            <Image Source="/Resources/Icons/HomeIcon.png" Width="70" Height="70" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock VerticalAlignment="Center" Margin="10 0 0 0">
+                    <Run Text="Агентство недвижимости"/>
+                    <LineBreak/>
+                    <Run Text='"Морошка"'/>
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=StackPanel}, Path=IsMouseOver}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations" Value="Underline"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+            <RadioButton Style="{DynamicResource Tab}" GroupName="MainTabs" Margin="5" Checked="RadioButton_Checked" 
+                         x:Name="FlatsRadioButton" Content="Квартиры"/>
+            <RadioButton Style="{DynamicResource Tab}" GroupName="MainTabs" Margin="5" Checked="RadioButton_Checked" 
+                         x:Name="GaragesRadioButton" Content="Гаражи"/>
+            <RadioButton Style="{DynamicResource Tab}" GroupName="MainTabs" Margin="5" Checked="RadioButton_Checked" 
+                         x:Name="ParkingSpotsRadioButton" Content="Парковочные места"/>
+            <RadioButton Style="{DynamicResource Tab}" GroupName="MainTabs" Margin="5" Checked="RadioButton_Checked" 
+                         x:Name="HousesRadioButton" Content="Дома"/>
+            <RadioButton Style="{DynamicResource Tab}" GroupName="MainTabs" Margin="5" Checked="RadioButton_Checked" 
+                         x:Name="LandsRadioButton" Content="Земельные участки"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right" Orientation="Horizontal"
+                    x:Name="ProfilePanel" MouseLeftButtonUp="ProfilePanel_MouseLeftButtonUp">
+            <Button x:Name="AddRealEstateButton" Content="Добавить объявление" Width="240" Margin="0 0 30 0"
+                    Click="AddRealEstateButton_Click"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="UserNameTextBlock" VerticalAlignment="Center" Text="Имя" MaxWidth="160">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=StackPanel}, Path=IsMouseOver}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations" Value="Underline"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Image Source="/Resources/Icons/ProfileIcon.png" Width="70" Height="70" Margin="10 0 0 0" RenderOptions.BitmapScalingMode="HighQuality"/>                
+            </StackPanel>
+        </StackPanel>
+
+        <Frame Grid.Row="1" Grid.ColumnSpan="3" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

@@ -1,0 +1,20 @@
+﻿RealEstateProject
+
+
+winexe
+C#
+.cs
+A:\AAMedia\новый диск\Кекучка\Диплом\Приложение\приложение v3\RealEstateProject\RealEstateProject\obj\Debug\net9.0-windows\
+RealEstateProject
+none
+false
+TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+A:\AAMedia\новый диск\Кекучка\Диплом\Приложение\приложение v3\RealEstateProject\RealEstateProject\App.xaml
+251182195891
+1895991954
+51158303857
+2411556091261
+Domain\AdminPanel\ConsultationRequests\ConsultationRequestsPage.xaml;Domain\AdminPanel\ConsultationRequests\EditConsultationRequestWindow.xaml;Domain\AdminPanel\MainAdminPanelPage.xaml;Domain\AdminPanel\MainReportsPage.xaml;Domain\AdminPanel\RealEstates\DoActionWithRealEstateWindow.xaml;Domain\AdminPanel\RealEstates\RealEstatesPage.xaml;Domain\AdminPanel\RealEstateTypeStructure\RealEstateTypesPage.xaml;Domain\AdminPanel\RealEstateTypeStructure\Sections\EditSectionWindow.xaml;Domain\AdminPanel\RealEstateTypeStructure\Sections\Fields\EditFieldOptionWindow.xaml;Domain\AdminPanel\RealEstateTypeStructure\Sections\Fields\EditFieldWindow.xaml;Domain\AdminPanel\RealEstateTypeStructure\Sections\Fields\FieldsPage.xaml;Domain\AdminPanel\RealEstateTypeStructure\Sections\SectionsPage.xaml;Domain\AdminPanel\UsersPage.xaml;Domain\Auth\LoginWindow.xaml;Domain\Auth\RegistrationWindow.xaml;Domain\Common\EditRealEstateWindow.xaml;Domain\Common\EditUserWindow.xaml;Domain\MainWindow.xaml;Domain\Profile\MainProfilePage.xaml;Domain\Profile\UserConsultationRequestsPage.xaml;Domain\Profile\UserProfile\ChangePasswordWindow.xaml;Domain\Profile\UserProfile\UserProfilePage.xaml;Domain\Profile\UserRealEstatesPage.xaml;Domain\RealEstateBrowser\RealEstateBrowserPage.xaml;Domain\RealEstateBrowser\SeeRealEstatePage.xaml;
+
+False
+
